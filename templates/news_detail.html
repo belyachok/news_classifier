@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ news.title }}</h2>
+<p><strong>Источник:</strong> {{ news.source }}</p>
+<p><strong>Дата:</strong> {{ news.pub_date.strftime('%Y-%m-%d %H:%M') }}</p>
+<p><strong>URL:</strong> <a href="{{ news.url }}" target="_blank">{{ news.url }}</a></p>
+<div class="card mb-3">
+    <div class="card-body">
+        {{ news.content|safe }}
+    </div>
+</div>
+{% if current_user.role in ['analyst', 'admin'] %}
+<form method="post">
+    <div class="row">
+        <div class="col-auto">
+            <select name="category_id" class="form-select">
+                {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if result and result.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-warning">Изменить категорию</button>
+        </div>
+    </div>
+</form>
+{% else %}
+    <p><strong>Текущая категория:</strong> {% if result %}{{ result.category.name }}{% else %}не определена{% endif %}</p>
+{% endif %}
+<a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Назад</a>
+{% endblock %}

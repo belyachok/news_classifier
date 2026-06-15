@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Формирование отчётов</h2>
+<form method="post" class="row g-3 mb-4">
+    <div class="col-auto">
+        <input type="date" name="date_from" class="form-control" required>
+    </div>
+    <div class="col-auto">
+        <input type="date" name="date_to" class="form-control" required>
+    </div>
+    <div class="col-auto">
+        <select name="report_type" class="form-select">
+            <option value="table">Таблица</option>
+            <option value="chart">Диаграмма</option>
+            <option value="excel">Excel</option>
+            <option value="pdf">PDF</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Сформировать</button>
+    </div>
+</form>
+
+{% if report_data is defined %}
+    <h3>Отчёт за {{ date_from }} – {{ date_to }}</h3>
+    <h4>Статистика по категориям</h4>
+    <ul>
+    {% for name, count in cat_counts.items() %}
+        <li>{{ name }}: {{ count }}</li>
+    {% endfor %}
+    </ul>
+    <h4>Детализация</h4>
+    <table class="table table-bordered">
+        <thead><tr><th>Заголовок</th><th>Категория</th><th>Дата</th></tr></thead>
+        <tbody>
+        {% for news, res, cat in report_data %}
+        <tr>
+            <td>{{ news.title }}</td>
+            <td>{{ cat.name }}</td>
+            <td>{{ news.pub_date.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

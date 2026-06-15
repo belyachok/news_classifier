@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление пользователями</h2>
+<form method="post" action="{{ url_for('add_user') }}" class="row g-3 mb-4">
+    <div class="col-auto">
+        <input type="text" name="username" class="form-control" placeholder="Логин" required>
+    </div>
+    <div class="col-auto">
+        <input type="password" name="password" class="form-control" placeholder="Пароль" required>
+    </div>
+    <div class="col-auto">
+        <select name="role" class="form-select">
+            <option value="analyst">Аналитик</option>
+            <option value="manager">Руководитель</option>
+            <option value="admin">Администратор</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Добавить</button>
+    </div>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr><th>ID</th><th>Логин</th><th>Роль</th><th>Дата регистрации</th><th>Последний вход</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.role }}</td>
+        <td>{{ user.registered_at.strftime('%Y-%m-%d') if user.registered_at else '' }}</td>
+        <td>{{ user.last_login.strftime('%Y-%m-%d %H:%M') if user.last_login else '' }}</td>
+        <td>
+            {% if user.id != current_user.id %}
+            <a href="{{ url_for('delete_user', user_id=user.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Удалить пользователя?')">Удалить</a>
+            {% else %}
+            <span class="text-muted">(текущий)</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

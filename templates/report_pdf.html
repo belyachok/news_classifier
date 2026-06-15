@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёт</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Отчёт за {{ date_from }} – {{ date_to }}</h1>
+    <table>
+        <thead>
+            <tr><th>Заголовок</th><th>Категория</th><th>Дата</th></tr>
+        </thead>
+        <tbody>
+        {% for news, res, cat in data %}
+            <tr>
+                <td>{{ news.title }}</td>
+                <td>{{ cat.name }}</td>
+                <td>{{ news.pub_date.strftime('%Y-%m-%d') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

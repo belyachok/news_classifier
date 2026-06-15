@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Новостные сообщения</h2>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-auto">
+        <select name="category" class="form-select">
+            <option value="">Все категории</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if selected_category == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto">
+        <input type="date" name="date_from" class="form-control" placeholder="с" value="{{ date_from or '' }}">
+    </div>
+    <div class="col-auto">
+        <input type="date" name="date_to" class="form-control" placeholder="по" value="{{ date_to or '' }}">
+    </div>
+    <div class="col-auto">
+        <select name="source" class="form-select">
+            <option value="">Все источники</option>
+            {% for src in sources %}
+            <option value="{{ src }}" {% if selected_source == src %}selected{% endif %}>{{ src }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Фильтр</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Сброс</a>
+    </div>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Дата</th><th>Заголовок</th><th>Категория</th><th>Источник</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for item in news %}
+        <tr>
+            <td>{{ item.pub_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ item.title[:100] }}</td>
+            <td>
+                {% if item.classification %}
+                    {{ item.classification.category.name }}
+                {% else %}
+                    <span class="text-muted">не классифицирована</span>
+                {% endif %}
+            </td>
+            <td>{{ item.source }}</td>
+            <td><a href="{{ url_for('news_detail', news_id=item.id) }}" class="btn btn-sm btn-info">Детали</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{{ pagination.links|safe }}
+{% endblock %}

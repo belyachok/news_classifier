@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Управление категориями</h2>
+<form method="post" action="{{ url_for('add_category') }}" class="row g-3 mb-4">
+    <div class="col-auto">
+        <input type="text" name="name" class="form-control" placeholder="Название категории" required>
+    </div>
+    <div class="col-auto">
+        <input type="text" name="description" class="form-control" placeholder="Описание">
+    </div>
+    <div class="col-auto">
+        <input type="number" step="0.1" name="threshold" class="form-control" placeholder="Порог уверенности" value="0.7">
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Добавить</button>
+    </div>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr><th>ID</th><th>Название</th><th>Описание</th><th>Порог</th><th>Активна</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for cat in categories %}
+        <tr>
+            <td>{{ cat.id }}</td>
+            <td>{{ cat.name }}</td>
+            <td>{{ cat.description or '' }}</td>
+            <td>{{ cat.confidence_threshold }}</td>
+            <td>{{ 'Да' if cat.is_active else 'Нет' }}</td>
+            <td><a href="{{ url_for('delete_category', cat_id=cat.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Удалить категорию?')">Удалить</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

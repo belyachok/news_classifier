@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Журнал событий безопасности</h2>
+<table class="table table-striped table-sm">
+    <thead>
+        <tr><th>Время</th><th>Тип</th><th>Пользователь</th><th>Детали</th></tr>
+    </thead>
+    <tbody>
+    {% for log in logs %}
+        <tr>
+            <td>{{ log.event_time.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td>{{ log.event_type }}</td>
+            <td>{{ log.user_id or 'система' }}</td>
+            <td>{{ log.details }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
